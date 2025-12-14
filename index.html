@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Agenda des Champions</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Police enfantine -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Firebase SDK (Base de données) -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <!-- ÉCRAN DE CHOIX DE PROFIL -->
+    <div id="login-screen" class="screen active">
+        <h1>Qui es-tu ?</h1>
+        <div class="profiles-container">
+            <div class="profile-card" onclick="selectProfile('Ny Aiko')">
+                <div class="avatar blue">NA</div>
+                <h2>Ny Aiko (5ème)</h2>
+            </div>
+            <div class="profile-card" onclick="selectProfile('Rohy')">
+                <div class="avatar green">R</div>
+                <h2>Rohy (CM1)</h2>
+            </div>
+        </div>
+        <button class="parent-btn" onclick="showParentView()">Espace Parents 🔒</button>
+    </div>
+
+    <!-- ÉCRAN PRINCIPAL (AGENDA) -->
+    <div id="dashboard-screen" class="screen">
+        <header>
+            <button onclick="logout()">⬅ Retour</button>
+            <h1 id="user-title">Agenda</h1>
+            <div class="score-box">⭐ Points: <span id="current-score">0</span></div>
+        </header>
+
+        <div class="container">
+            <!-- Section Cartable -->
+            <div class="card bag-section">
+                <h3>🎒 Mon Cartable pour demain</h3>
+                <p>Coche pour valider que tu as tout mis !</p>
+                <div id="bag-checklist" class="checklist">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+
+            <!-- Section Agenda du Jour -->
+            <div class="card agenda-section">
+                <h3>📅 Ma Journée (<span id="date-today"></span>)</h3>
+                <div class="add-event-box">
+                    <input type="text" id="new-task-input" placeholder="Ajouter une tâche...">
+                    <button onclick="addCustomTask()">+</button>
+                </div>
+                <div id="timeline" class="timeline">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN PARENT (STATS) -->
+    <div id="parent-screen" class="screen">
+        <header>
+            <button onclick="logout()">⬅ Accueil</button>
+            <h1>Suivi des Champions</h1>
+        </header>
+        <div class="container">
+            <div class="card">
+                <h3>📊 Statistiques de la semaine</h3>
+                <div id="stats-container">Chargement...</div>
+            </div>
+            <div class="card">
+                <h3>Actions récentes</h3>
+                <ul id="logs-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

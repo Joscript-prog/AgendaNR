@@ -1,0 +1,128 @@
+:root {
+    --primary: #4A90E2;
+    --secondary: #50E3C2;
+    --bg: #F0F4F8;
+    --card: #FFFFFF;
+    --text: #333;
+    --danger: #FF6B6B;
+    --success: #2ECC71;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+}
+
+h1, h2, h3 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--primary);
+    text-align: center;
+}
+
+/* Ecrans */
+.screen { display: none; padding: 20px; }
+.screen.active { display: block; animation: fadeIn 0.5s; }
+
+/* Profils */
+.profiles-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.profile-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.profile-card:hover { transform: scale(1.05); }
+
+.avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: white; margin: 0 auto 10px;
+    font-family: 'Fredoka One', cursive;
+}
+.blue { background-color: #4A90E2; }
+.green { background-color: #50E3C2; }
+
+/* Dashboard */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: white; padding: 10px 20px; border-radius: 15px;
+    margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.score-box {
+    font-size: 1.2rem; font-weight: bold; color: #F5A623;
+    background: #FFF8E1; padding: 5px 15px; border-radius: 20px;
+}
+
+.card {
+    background: var(--card); padding: 20px; border-radius: 15px;
+    margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Timeline */
+.timeline-item {
+    display: flex; align-items: center;
+    padding: 10px; border-bottom: 1px solid #eee;
+}
+
+.time {
+    font-weight: bold; width: 60px; color: var(--primary);
+    font-size: 0.9rem;
+}
+
+.task-info { flex-grow: 1; }
+.task-title { font-weight: bold; }
+.task-desc { font-size: 0.8rem; color: #777; }
+
+/* Checkbox Style */
+.check-btn {
+    width: 30px; height: 30px;
+    border: 2px solid #ddd; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: white; transition: 0.3s;
+}
+
+.check-btn.checked {
+    background-color: var(--success); border-color: var(--success);
+}
+
+.check-btn.disabled {
+    background-color: #eee; border-color: #eee; cursor: not-allowed;
+}
+
+/* Cartable */
+.checklist-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #f9f9f9; padding: 10px; margin-bottom: 5px; border-radius: 8px;
+}
+
+/* Boutons */
+button {
+    background: var(--primary); color: white; border: none;
+    padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer;
+}
+.parent-btn { display: block; margin: 40px auto; background: #999; }
+.add-event-box { display: flex; gap: 10px; margin-bottom: 15px; }
+input { padding: 10px; border-radius: 10px; border: 1px solid #ddd; flex-grow: 1; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .profiles-container { flex-direction: column; }
+}
