@@ -4,12 +4,12 @@
 // 3. Ajoute une "Web App"
 // 4. Copie la config ici :
 const firebaseConfig = {
-    apiKey: "TA_CLE_API_ICI",
-    authDomain: "TON_PROJET.firebaseapp.com",
-    projectId: "TON_PROJET",
-    storageBucket: "TON_PROJET.appspot.com",
-    messagingSenderId: "TON_ID",
-    appId: "TON_APP_ID"
+  apiKey: "AIzaSyDit6mDfzmM_6LKulsRyXf4rrH9V8AyDs8",
+  authDomain: "agendanr-16ba9.firebaseapp.com",
+  projectId: "agendanr-16ba9",
+  storageBucket: "agendanr-16ba9.firebasestorage.app",
+  messagingSenderId: "395893513752",
+  appId: "1:395893513752:web:197ac3f41b7e66ece2ad6d"
 };
 
 // Initialisation
@@ -245,4 +245,5 @@ async function loadParentStats() {
         li.innerText = `${name} a complété ${taskCount} tâches aujourd'hui.`;
         logsList.appendChild(li);
     });
+
 }
